@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | CLEAN &amp; COOL – KARACHI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span>CLEAN &amp; COOL</span>
+          <span>Karachi</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="report.html" class="nav-link">Report Problem</a>
+        <a href="my-reports.html" class="nav-link">My Reports</a>
+      </nav>
+      <div class="nav-actions" id="navActions"></div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container page-banner-row">
+        <div>
+          <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>My Profile</span></div>
+          <h1>Account Profile</h1>
+          <p>Manage your resident details, view your complaint summary, and update your password.</p>
+        </div>
+        <a href="my-reports.html" class="btn btn-outline-light">Back to My Reports</a>
+      </div>
+    </section>
+
+    <section class="section-sm section-tint">
+      <div class="container profile-grid">
+        <!-- Left Summary Card -->
+        <aside class="card profile-summary-card">
+          <div class="profile-big-avatar" id="profileAvatar">U</div>
+          <h2 id="profileDisplayName" style="font-size: 1.3rem;">Resident</h2>
+          <p id="profileDisplayEmail" style="font-size: 0.9rem; color: var(--slate-500); margin-top: 4px;"></p>
+
+          <div style="margin-top: 12px;">
+            <span class="id-chip" id="profileUserId">USR-000</span>
+          </div>
+
+          <div class="profile-stats-mini">
+            <div><strong id="profileStatTotal">0</strong><span>Total</span></div>
+            <div><strong style="color: var(--green-600);" id="profileStatAccepted">0</strong><span>Accepted</span></div>
+            <div><strong style="color: var(--amber-600);" id="profileStatPending">0</strong><span>Pending</span></div>
+            <div><strong style="color: var(--red-600);" id="profileStatRejected">0</strong><span>Rejected</span></div>
+          </div>
+
+          <p style="font-size: 0.82rem; color: var(--slate-500); margin-bottom: 18px;">
+            Member since <strong id="profileJoined" style="color: var(--navy-900);">—</strong>
+          </p>
+
+          <button type="button" class="btn btn-danger-outline btn-block" id="profileLogoutBtn">Log Out</button>
+        </aside>
+
+        <!-- Right Edit Forms -->
+        <div style="display: flex; flex-direction: column; gap: 22px;">
+          <div class="card">
+            <h3 style="margin-bottom: 6px;">Personal Information</h3>
+            <p style="font-size: 0.9rem; color: var(--slate-500); margin-bottom: 20px;">Keep your contact information accurate for follow-up updates.</p>
+
+            <div id="profileAlert" style="display: none;"></div>
+
+            <form id="profileForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="profFullName">Full Name</label>
+                  <input type="text" id="profFullName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profPhone">Phone Number</label>
+                  <input type="tel" id="profPhone" class="form-control" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profEmail">Email Address</label>
+                <input type="email" id="profEmail" class="form-control" readonly style="background: var(--slate-100); color: var(--slate-500);">
+                <div class="form-hint">Email addresses cannot be changed after registration.</div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 6px;">Change Password</h3>
+            <p style="font-size: 0.9rem; color: var(--slate-500); margin-bottom: 20px;">Use a password with at least 6 characters.</p>
+
+            <div id="passwordAlert" style="display: none;"></div>
+
+            <form id="passwordForm">
+              <div class="form-group">
+                <label class="form-label" for="currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" class="form-control" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="newPassword">New Password</label>
+                  <input type="password" id="newPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="confirmNewPassword">Confirm New Password</label>
+                  <input type="password" id="confirmNewPassword" class="form-control" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-navy">Update Password</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+        <span>&copy; <span data-year></span> Clean &amp; Cool – Karachi.</span>
+        <span>All profile edits update LocalStorage immediately.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

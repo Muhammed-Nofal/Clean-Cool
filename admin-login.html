@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | CLEAN &amp; COOL – KARACHI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span>CLEAN &amp; COOL</span>
+          <span>Karachi</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="report.html" class="nav-link">Report Problem</a>
+        <a href="my-reports.html" class="nav-link">My Reports</a>
+      </nav>
+      <div class="nav-actions" id="navActions"></div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="auth-section">
+    <div class="container">
+      <div class="auth-shell">
+        <div class="auth-aside admin-theme">
+          <div>
+            <span class="section-eyebrow dark">Restricted Access</span>
+            <h2>Administrator Portal</h2>
+            <p>Review citizen-submitted garbage complaints, accept or reject reports, and post official responses that sync directly to each resident's dashboard.</p>
+          </div>
+
+          <div class="demo-cred-box">
+            <strong>Demo Admin Credentials (Prototype)</strong>
+            <div style="margin-bottom: 4px;">Email: <code>admin@cleanandcool.pk</code></div>
+            <div>Password: <code>Admin@123</code></div>
+            <p style="margin-top: 8px; font-size: 0.78rem; color: var(--slate-400);">
+              Note: LocalStorage authentication is for prototype demonstration only, not production security.
+            </p>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <h1>Administrator Sign In</h1>
+          <p class="auth-sub">Public user accounts cannot access administrator pages.</p>
+
+          <div id="adminLoginAlert" style="display: none;"></div>
+
+          <form id="adminLoginForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="adminEmail">Administrator Email <span class="req">*</span></label>
+              <input type="email" id="adminEmail" class="form-control" placeholder="admin@cleanandcool.pk" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="adminPassword">Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input type="password" id="adminPassword" class="form-control" placeholder="Enter admin password" required>
+                <button type="button" class="password-toggle" data-toggle-password="adminPassword" aria-label="Show password">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-navy btn-block btn-lg" style="margin-top: 8px;">Sign In to Admin Panel</button>
+          </form>
+
+          <div class="auth-footer">
+            Not an administrator? <a href="login.html">Return to Resident Login</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+        <span>&copy; <span data-year></span> Clean &amp; Cool – Karachi Admin Portal.</span>
+        <span>Separate session stored under LocalStorage.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

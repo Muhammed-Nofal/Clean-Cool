@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Reports | CLEAN &amp; COOL – KARACHI Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout" id="adminReportsRoot">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <a href="admin-dashboard.html" class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span>CLEAN &amp; COOL</span>
+          <span>Admin Panel</span>
+        </span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <div class="sidebar-section-label">Overview</div>
+        <a href="admin-dashboard.html" class="sidebar-link">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </span>
+        </a>
+
+        <div class="sidebar-section-label">Complaints</div>
+        <a href="admin-reports.html?status=All" class="sidebar-link" data-side-key="All">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            All Reports
+          </span>
+          <span class="sidebar-count" id="sideCountAll">0</span>
+        </a>
+        <a href="admin-reports.html?status=Pending" class="sidebar-link" data-side-key="Pending">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Pending Reports
+          </span>
+          <span class="sidebar-count" id="sideCountPending">0</span>
+        </a>
+        <a href="admin-reports.html?status=Accepted" class="sidebar-link" data-side-key="Accepted">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Accepted Reports
+          </span>
+          <span class="sidebar-count" id="sideCountAccepted">0</span>
+        </a>
+        <a href="admin-reports.html?status=Rejected" class="sidebar-link" data-side-key="Rejected">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            Rejected Reports
+          </span>
+          <span class="sidebar-count" id="sideCountRejected">0</span>
+        </a>
+
+        <div class="sidebar-section-label">Directory</div>
+        <a href="admin-reports.html?view=users" class="sidebar-link" data-side-key="users">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Registered Users
+          </span>
+          <span class="sidebar-count" id="sideCountUsers">0</span>
+        </a>
+        <a href="index.html" class="sidebar-link">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            View Public Site
+          </span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link" id="adminLogoutBtn">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Logout
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Panel -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" class="admin-menu-btn" id="adminMenuBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 id="adminPageTitle">All Reports</h1>
+        </div>
+        <span style="font-size: 0.88rem; color: var(--slate-600); font-weight: 600;" id="adminUserName">Administrator</span>
+      </header>
+
+      <main class="admin-content">
+        <!-- Reports Management Section -->
+        <section id="reportsManagementSection">
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="adminReportSearch" class="form-control" placeholder="Search by ID, user name, title, or area...">
+            </div>
+
+            <select id="adminCategoryFilter" class="form-control" style="width: auto; min-width: 185px;">
+              <option value="All">All Categories</option>
+              <option value="Garbage Dump">Garbage Dump</option>
+              <option value="Overflowing Dustbin">Overflowing Dustbin</option>
+              <option value="Dirty Street">Dirty Street</option>
+              <option value="Blocked Drain">Blocked Drain</option>
+              <option value="Water Pollution">Water Pollution</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <div class="filter-pills" role="group" aria-label="Filter reports by status">
+              <button type="button" class="filter-pill" data-admin-status="All">All</button>
+              <button type="button" class="filter-pill" data-admin-status="Pending">Pending</button>
+              <button type="button" class="filter-pill" data-admin-status="Accepted">Accepted</button>
+              <button type="button" class="filter-pill" data-admin-status="Rejected">Rejected</button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-header">
+              <h3>Submitted Cleanliness Complaints</h3>
+              <span style="font-size: 0.82rem; color: var(--slate-500);">Changes sync directly to the user's My Reports page.</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Report ID</th>
+                    <th>User Name</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminReportsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Registered Users Section -->
+        <section id="usersManagementSection" style="display: none;">
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="adminUserSearch" class="form-control" placeholder="Search registered users by name, email, or phone...">
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-header">
+              <h3>Registered Karachi Residents</h3>
+              <span style="font-size: 0.82rem; color: var(--slate-500);">Public user accounts stored in LocalStorage</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Joined</th>
+                    <th>Reports Submitted</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Admin View Details & Review Modal -->
+  <div class="modal-backdrop" id="adminDetailModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="adminModalTitle">Review Report</h3>
+        <button type="button" class="modal-close" data-close-modal="adminDetailModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="adminModalImageWrap" style="display: none;"></div>
+        <div class="detail-grid" id="adminModalInfoGrid"></div>
+
+        <h4 id="adminModalReportTitle" style="margin-bottom: 6px;"></h4>
+        <p id="adminModalReportDesc" style="color: var(--slate-600); font-size: 0.94rem; margin-bottom: 22px; white-space: pre-line;"></p>
+
+        <div style="border-top: 1px solid var(--slate-200); padding-top: 18px;">
+          <label class="form-label">Update Report Status</label>
+          <div class="status-action-group">
+            <button type="button" class="status-btn" id="btnStatusPending">PENDING</button>
+            <button type="button" class="status-btn" id="btnStatusAccepted">ACCEPT</button>
+            <button type="button" class="status-btn" id="btnStatusRejected">REJECT</button>
+          </div>
+
+          <label class="form-label" for="adminResponseInput">Administrator Response Message</label>
+          <div class="quick-templates">
+            <button type="button" class="template-chip" data-template="Accepted">Use Accepted Template</button>
+            <button type="button" class="template-chip" data-template="Rejected">Use Rejected Template</button>
+            <button type="button" class="template-chip" data-template="Pending">Use Under Review Template</button>
+          </div>
+          <textarea id="adminResponseInput" class="form-control" placeholder="Write a clear message for the resident explaining the decision..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="adminDetailModal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="adminSaveReportBtn">Save Decision &amp; Response</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

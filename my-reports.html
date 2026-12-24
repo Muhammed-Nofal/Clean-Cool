@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reports | CLEAN &amp; COOL – KARACHI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span>CLEAN &amp; COOL</span>
+          <span>Karachi</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="report.html" class="nav-link">Report Problem</a>
+        <a href="my-reports.html" class="nav-link">My Reports</a>
+      </nav>
+      <div class="nav-actions" id="navActions"></div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container page-banner-row">
+        <div>
+          <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>My Reports</span></div>
+          <h1>My Submitted Reports</h1>
+          <p>Track the status of your cleanliness complaints and read official updates from the Clean &amp; Cool Karachi administrator.</p>
+        </div>
+        <a href="report.html" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Report
+        </a>
+      </div>
+    </section>
+
+    <section class="section-sm section-tint">
+      <div class="container">
+        <!-- Personal Summary Stats -->
+        <div class="grid-4" style="margin-bottom: 24px;">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">My Total Reports</div>
+              <div class="stat-value" id="myStatTotal">0</div>
+            </div>
+            <span class="stat-icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></span>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Pending</div>
+              <div class="stat-value" style="color: var(--amber-600);" id="myStatPending">0</div>
+            </div>
+            <span class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Accepted</div>
+              <div class="stat-value" style="color: var(--green-600);" id="myStatAccepted">0</div>
+            </div>
+            <span class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Rejected</div>
+              <div class="stat-value" style="color: var(--red-600);" id="myStatRejected">0</div>
+            </div>
+            <span class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+          </div>
+        </div>
+
+        <!-- Search & Status Filter Toolbar -->
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="mySearchInput" class="form-control" placeholder="Search by Report ID, title, or area...">
+          </div>
+
+          <select id="myCategoryFilter" class="form-control" style="width: auto; min-width: 185px;">
+            <option value="All">All Categories</option>
+            <option value="Garbage Dump">Garbage Dump</option>
+            <option value="Overflowing Dustbin">Overflowing Dustbin</option>
+            <option value="Dirty Street">Dirty Street</option>
+            <option value="Blocked Drain">Blocked Drain</option>
+            <option value="Water Pollution">Water Pollution</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <div class="filter-pills" role="group" aria-label="Filter reports by status">
+            <button type="button" class="filter-pill active" data-status-filter="All">All</button>
+            <button type="button" class="filter-pill" data-status-filter="Pending">Pending</button>
+            <button type="button" class="filter-pill" data-status-filter="Accepted">Accepted</button>
+            <button type="button" class="filter-pill" data-status-filter="Rejected">Rejected</button>
+          </div>
+        </div>
+
+        <!-- Report Cards Grid -->
+        <div class="reports-grid" id="myReportsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="userDetailModal" role="dialog" aria-modal="true" aria-labelledby="userDetailModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="userDetailModalTitle">Report Details</h3>
+        <button type="button" class="modal-close" data-close-modal="userDetailModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="userDetailModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-navy btn-sm" data-close-modal="userDetailModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+        <span>&copy; <span data-year></span> Clean &amp; Cool – Karachi.</span>
+        <span>You only see reports submitted from your own resident account.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
